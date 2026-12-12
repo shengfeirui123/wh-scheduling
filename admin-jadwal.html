@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Jadwal Pengiriman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#eef1f4;--card:#fff;--ink:#18222d;--muted:#5d6b79;--line:#d3dae1;--blue:#1f5fbf;--blue-soft:#e6eefb;
+        --amber:#a96400;--amber-soft:#fcf1dc;--ok:#1d7a46;--ok-soft:#e3f4ea;--red:#c2371f;--red-soft:#fbeae6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.45}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  header img{height:44px;width:auto}
+  h1{font-size:22px;line-height:1.2;margin:0}
+  h2{font-size:17px;margin:22px 0 10px}
+  header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+  label.f{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  select,input[type=text],input[type=date],input[type=number],input[type=password]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  select:focus,input:focus,button:focus-visible{outline:3px solid rgba(31,95,191,.35);outline-offset:1px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mt{margin-top:14px}
+  .tokos{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:6px}
+  .tk{position:relative}
+  .tk input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .tk span{display:block;text-align:center;padding:9px 0;border:1.5px solid var(--line);border-radius:8px;font-weight:600;font-size:14px;background:#fff}
+  .tk input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tk input:focus-visible+span{outline:3px solid rgba(31,95,191,.35)}
+  .mini{display:flex;gap:8px;margin-bottom:4px}
+  .mini button{padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .st{position:relative;border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fff}
+  .st input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .st b{display:block;font-size:15px}.st span{font-size:13px;color:var(--muted)}
+  .st.on.e{border-color:var(--amber);background:var(--amber-soft)}
+  .st.on.c{border-color:var(--ok);background:var(--ok-soft)}
+  .btn{width:100%;padding:14px;border:none;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.sec{background:#fff;color:var(--blue);border:1.5px solid var(--blue);width:auto;padding:10px 16px;font-size:14px}
+  .btn.del{background:#fff;color:var(--red);border:1.5px solid var(--red);width:auto;padding:10px 16px;font-size:14px}
+  .btn.sm{width:auto;padding:10px 16px;font-size:14px}
+  .msg{border-radius:8px;padding:12px;margin:12px 0;font-size:14px;display:none}
+  .msg.err{background:var(--red-soft);color:var(--red);border:1px solid #efc3ba}
+  .msg.ok{background:var(--ok-soft);color:var(--ok);border:1px solid #b9e0c8}
+  .hint{font-size:13px;color:var(--muted);margin-top:4px}
+  .grp{border-left:5px solid var(--line)}
+  .grp.est{border-left-color:var(--amber)}.grp.ok{border-left-color:var(--ok)}
+  .grp-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+  .grp-top b{font-size:16px}.grp-top small{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:14px;padding:4px 6px 4px 10px;border-radius:6px}
+  .chip button{border:none;background:none;color:var(--red);font-size:16px;line-height:1;cursor:pointer;padding:0 4px}
+  .ctr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .ctr label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+  .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .lock{display:flex;gap:10px;align-items:end}
+  .lock>div{flex:1}
+  @media(max-width:520px){.ctr{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="" onerror="this.style.display='none'">
+    <div><h1>Admin Jadwal Pengiriman</h1><p>Input dan ubah jadwal kirim ke toko</p></div>
+  </header>
+
+  <div class="card">
+    <div class="lock">
+      <div><label class="f" for="pin">PIN admin</label><input type="password" id="pin" autocomplete="off" placeholder="Masukkan PIN"></div>
+      <button type="button" class="btn sm" id="pinBtn" style="width:auto">Masuk</button>
+    </div>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="card">
+      <div class="g2">
+        <div><label class="f" for="tgl">Tanggal kirim</label><input type="date" id="tgl"></div>
+        <div><label class="f" for="vendor">Vendor logistik</label>
+          <input type="text" id="vendor" list="vlist" autocomplete="off" placeholder="Nama vendor"><datalist id="vlist"></datalist></div>
+      </div>
+
+      <div class="mt">
+        <label class="f">Pilih toko (boleh lebih dari 1)</label>
+        <div class="mini">
+          <button type="button" id="all">Pilih semua</button>
+          <button type="button" id="none">Kosongkan</button>
+          <span class="hint" id="cnt" style="align-self:center;margin:0 0 0 auto">0 toko dipilih</span>
+        </div>
+        <div class="tokos" id="tokos"></div>
+      </div>
+
+      <div class="mt">
+        <label class="f">Status tanggal kirim</label>
+        <div class="stat">
+          <label class="st e on" id="stE"><input type="radio" name="st" value="Estimasi" checked><b>Estimasi</b><span>Tanggal masih bisa berubah</span></label>
+          <label class="st c" id="stC"><input type="radio" name="st" value="Confirmed"><b>Confirmed</b><span>Tanggal sudah pasti</span></label>
+        </div>
+      </div>
+
+      <div class="mt">
+        <label class="f">Lama pengiriman (hari), opsional</label>
+        <div class="g2">
+          <input type="number" id="min" min="0" inputmode="numeric" placeholder="Dari, misal 5">
+          <input type="number" id="max" min="0" inputmode="numeric" placeholder="Sampai, misal 6">
+        </div>
+        <div class="hint">Untuk jalur luar pulau. Isi 1 angka saja kalau lamanya pasti. Kosongkan kalau kirim biasa.</div>
+      </div>
+
+      <div class="mt">
+        <label class="f" for="cat">Catatan, opsional</label>
+        <input type="text" id="cat" placeholder="Misal: via kapal, transit Surabaya">
+      </div>
+
+      <div class="msg" id="fmsg"></div>
+      <button type="button" class="btn mt" id="save">Simpan jadwal</button>
+    </div>
+
+    <h2>Jadwal yang sudah diinput</h2>
+    <p class="hint" style="margin-top:-6px">Ubah tanggal atau status per kelompok (tanggal + vendor). Klik × pada toko untuk menghapus satu toko.</p>
+    <div class="msg" id="lmsg"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+// ====== URL Web App Google Apps Script (sama dengan website lainnya) ======
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTJ2lZc4he4KD0yT0Fldq96QQeupzxer-i2tCypc8L9xDqmawocOxh2OiHjhqr5pSLVA/exec";
+// ==========================================================================
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const MONTHS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const fmt=s=>{const [y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d);return `${DAYS[x.getDay()]}, ${d} ${MONTHS[m-1]} ${y}`};
+
+let PIN='', rows=[];
+
+for(let n=6001;n<=6030;n++) $('tokos').insertAdjacentHTML('beforeend',`<label class="tk"><input type="checkbox" value="${n}"><span>${n}</span></label>`);
+$('tgl').value=iso(new Date());
+
+const boxes=()=>[...document.querySelectorAll('#tokos input')];
+const updCnt=()=>{$('cnt').textContent=boxes().filter(b=>b.checked).length+' toko dipilih'};
+boxes().forEach(b=>b.onchange=updCnt);
+$('all').onclick=()=>{boxes().forEach(b=>b.checked=true);updCnt()};
+$('none').onclick=()=>{boxes().forEach(b=>b.checked=false);updCnt()};
+document.querySelectorAll('input[name=st]').forEach(r=>r.onchange=()=>{
+  $('stE').classList.toggle('on',r.value==='Estimasi'&&r.checked);
+  $('stC').classList.toggle('on',r.value==='Confirmed'&&r.checked);
+});
+
+function show(el,type,text){el.className='msg '+type;el.textContent=text;el.style.display='block'}
+function hide(el){el.style.display='none'}
+
+async function call(body){
+  const res=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pin:PIN})});
+  return res.json();
+}
+
+$('pinBtn').onclick=async()=>{
+  if(SCRIPT_URL.startsWith('PASTE')) return alert('URL Google Apps Script belum diisi di admin-jadwal.html.');
+  PIN=$('pin').value.trim(); if(!PIN) return;
+  $('pinBtn').disabled=true;
+  try{
+    const j=await call({action:'jadwal_auth'});
+    if(!j.ok){alert(j.error||'PIN salah.');return}
+    $('panel').style.display='block'; $('pin').disabled=true; $('pinBtn').style.display='none';
+    loadList();
+  }catch(e){alert('Gagal terhubung. Periksa koneksi internet.')}
+  finally{$('pinBtn').disabled=false}
+};
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinBtn').click()});
+
+$('save').onclick=async()=>{
+  hide($('fmsg'));
+  const toko=boxes().filter(b=>b.checked).map(b=>b.value);
+  const vendor=$('vendor').value.trim(), tanggal=$('tgl').value;
+  if(!tanggal) return show($('fmsg'),'err','Pilih tanggal kirim.');
+  if(!toko.length) return show($('fmsg'),'err','Pilih minimal 1 toko.');
+  if(!vendor) return show($('fmsg'),'err','Isi nama vendor logistik.');
+  const min=$('min').value, max=$('max').value;
+  if(min!==''&&max!==''&&Number(min)>Number(max)) return show($('fmsg'),'err','Lama pengiriman: angka "Dari" tidak boleh lebih besar dari "Sampai".');
+  $('save').disabled=true; $('save').textContent='Menyimpan…';
+  try{
+    const j=await call({action:'jadwal_add',tanggal,toko,vendor,
+      status:document.querySelector('input[name=st]:checked').value,min,max,catatan:$('cat').value.trim()});
+    if(!j.ok) return show($('fmsg'),'err',j.error||'Gagal menyimpan.');
+    show($('fmsg'),'ok','Jadwal tersimpan untuk '+j.added+' toko.');
+    $('none').click(); $('min').value=''; $('max').value=''; $('cat').value='';
+    loadList();
+  }catch(e){show($('fmsg'),'err','Gagal menyimpan. Periksa koneksi internet lalu coba lagi.')}
+  finally{$('save').disabled=false;$('save').textContent='Simpan jadwal'}
+};
+
+async function loadList(){
+  try{
+    const res=await fetch(SCRIPT_URL+'?action=jadwal_list'); const j=await res.json();
+    if(!j.ok) throw new Error(j.error);
+    rows=j.data; drawList();
+    $('vlist').innerHTML=[...new Set(rows.map(r=>r.vendor))].sort().map(v=>`<option value="${esc(v)}">`).join('');
+  }catch(e){show($('lmsg'),'err','Gagal memuat daftar jadwal.')}
+}
+
+function drawList(){
+  hide($('lmsg'));
+  const from=iso(new Date(Date.now()-3*86400000));
+  const g={};
+  rows.filter(r=>r.tanggal>=from).forEach(r=>{
+    const k=[r.tanggal,r.vendor,r.status,r.min,r.max].join('|');
+    (g[k]=g[k]||{r,items:[]}).items.push(r);
+  });
+  const list=Object.values(g).sort((a,b)=>a.r.tanggal.localeCompare(b.r.tanggal)||a.r.vendor.localeCompare(b.r.vendor));
+  if(!list.length){$('list').innerHTML='<div class="card hint">Belum ada jadwal.</div>';return}
+  $('list').innerHTML=list.map((x,i)=>{
+    const r=x.r, ok=r.status==='Confirmed';
+    return `<div class="card grp ${ok?'ok':'est'}" data-i="${i}">
+      <div class="grp-top"><b>${esc(r.vendor)}</b><small>${fmt(r.tanggal)}</small></div>
+      <div class="chips">${x.items.sort((a,b)=>a.toko.localeCompare(b.toko)).map(t=>`<span class="chip">${t.toko}<button type="button" data-rm="${t.id}" aria-label="Hapus toko ${t.toko}">×</button></span>`).join('')}</div>
+      <div class="ctr">
+        <div><label>Tanggal</label><input type="date" class="e-d" value="${r.tanggal}"></div>
+        <div><label>Status</label><select class="e-s"><option${ok?'':' selected'}>Estimasi</option><option${ok?' selected':''}>Confirmed</option></select></div>
+        <div><label>Lama dari (hari)</label><input type="number" class="e-min" min="0" value="${r.min??''}"></div>
+        <div><label>Sampai (hari)</label><input type="number" class="e-max" min="0" value="${r.max??''}"></div>
+      </div>
+      <div class="acts"><button type="button" class="btn sm" data-save>Simpan perubahan</button>
+        <button type="button" class="btn del" data-delg>Hapus semua toko di sini</button></div>
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('#list .card').forEach(card=>{
+    const x=list[card.dataset.i], ids=x.items.map(t=>t.id);
+    card.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{
+      if(!confirm('Hapus toko ini dari jadwal?')) return;
+      await act({action:'jadwal_delete',ids:[b.dataset.rm]});
+    });
+    card.querySelector('[data-delg]').onclick=async()=>{
+      if(!confirm('Hapus '+ids.length+' toko dari jadwal ini?')) return;
+      await act({action:'jadwal_delete',ids});
+    };
+    card.querySelector('[data-save]').onclick=async()=>{
+      const min=card.querySelector('.e-min').value, max=card.querySelector('.e-max').value;
+      if(min!==''&&max!==''&&Number(min)>Number(max)) return show($('lmsg'),'err','Lama pengiriman: "Dari" tidak boleh lebih besar dari "Sampai".');
+      await act({action:'jadwal_update',ids,tanggal:card.querySelector('.e-d').value,status:card.querySelector('.e-s').value,min,max});
+    };
+  });
+}
+
+async function act(body){
+  try{
+    const j=await call(body);
+    if(!j.ok) return show($('lmsg'),'err',j.error||'Gagal.');
+    await loadList(); show($('lmsg'),'ok','Perubahan tersimpan.');
+  }catch(e){show($('lmsg'),'err','Gagal terhubung. Coba lagi.')}
+}
+</script>
+</body>
+</html>
