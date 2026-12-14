@@ -67,7 +67,7 @@
 <div class="wrap">
   <header>
     <img src="logo.png" alt="" onerror="this.style.display='none'">
-    <div><h1>Admin Jadwal Pengiriman</h1><p>Input dan ubah jadwal kirim ke toko</p></div>
+    <div><h1>Admin Jadwal Pengiriman/仓库发货计划</h1><p>Input dan ubah jadwal kirim ke toko/提交者修改信息</p></div>
   </header>
 
   <div class="card">
@@ -80,23 +80,23 @@
   <div id="panel" style="display:none">
     <div class="card">
       <div class="g2">
-        <div><label class="f" for="tgl">Tanggal kirim</label><input type="date" id="tgl"></div>
-        <div><label class="f" for="vendor">Vendor logistik</label>
+        <div><label class="f" for="tgl">Tanggal kirim/发货日期</label><input type="date" id="tgl"></div>
+        <div><label class="f" for="vendor">Vendor logistik物流公司</label>
           <input type="text" id="vendor" list="vlist" autocomplete="off" placeholder="Nama vendor"><datalist id="vlist"></datalist></div>
       </div>
 
       <div class="mt">
-        <label class="f">Pilih toko (boleh lebih dari 1)</label>
+        <label class="f">Pilih toko/门店 (多选)</label>
         <div class="mini">
-          <button type="button" id="all">Pilih semua</button>
-          <button type="button" id="none">Kosongkan</button>
+          <button type="button" id="all">Pilih semua/全部选</button>
+          <button type="button" id="none">Kosongkan/清零</button>
           <span class="hint" id="cnt" style="align-self:center;margin:0 0 0 auto">0 toko dipilih</span>
         </div>
         <div class="tokos" id="tokos"></div>
       </div>
 
       <div class="mt">
-        <label class="f">Status tanggal kirim</label>
+        <label class="f">Status tanggal kirim/发货状态</label>
         <div class="stat">
           <label class="st e on" id="stE"><input type="radio" name="st" value="Estimasi" checked><b>Estimasi</b><span>Tanggal masih bisa berubah</span></label>
           <label class="st c" id="stC"><input type="radio" name="st" value="Confirmed"><b>Confirmed</b><span>Tanggal sudah pasti</span></label>
@@ -104,7 +104,7 @@
       </div>
 
       <div class="mt">
-        <label class="f">Lama pengiriman (hari), opsional</label>
+        <label class="f">Lama pengiriman (hari)/发货时间 （天）, opsional</label>
         <div class="g2">
           <input type="number" id="min" min="0" inputmode="numeric" placeholder="Dari, misal 5">
           <input type="number" id="max" min="0" inputmode="numeric" placeholder="Sampai, misal 6">
@@ -118,7 +118,7 @@
       </div>
 
       <div class="msg" id="fmsg"></div>
-      <button type="button" class="btn mt" id="save">Simpan jadwal</button>
+      <button type="button" class="btn mt" id="save">Simpan jadwal/保存</button>
     </div>
 
     <h2>Jadwal yang sudah diinput</h2>
@@ -152,8 +152,8 @@ boxes().forEach(b=>b.onchange=updCnt);
 $('all').onclick=()=>{boxes().forEach(b=>b.checked=true);updCnt()};
 $('none').onclick=()=>{boxes().forEach(b=>b.checked=false);updCnt()};
 document.querySelectorAll('input[name=st]').forEach(r=>r.onchange=()=>{
-  $('stE').classList.toggle('on',r.value==='Estimasi'&&r.checked);
-  $('stC').classList.toggle('on',r.value==='Confirmed'&&r.checked);
+  $('stE').classList.toggle('on',r.value==='Estimasi/预计'&&r.checked);
+  $('stC').classList.toggle('on',r.value==='Confirmed/确定'&&r.checked);
 });
 
 function show(el,type,text){el.className='msg '+type;el.textContent=text;el.style.display='block'}
